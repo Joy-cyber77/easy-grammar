@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import QuestionCard from '../components/QuestionCard';
 import { scoreQuiz } from '../lib/grading';
+import Card from '../components/ui/Card';
+import Button from '../components/ui/Button';
 
 function isAnswered(question, answer) {
   if (question.type === 'order') return Array.isArray(answer) && answer.length === question.tokens.length;
@@ -18,20 +20,28 @@ export default function QuizScreen({ topic, onSubmit, onBack }) {
 
   return (
     <div className="mx-auto max-w-md space-y-6 p-6">
-      <button type="button" onClick={onBack} className="text-sm text-gray-500">← 레슨으로</button>
-      <div className="h-2 w-full rounded bg-gray-200">
-        <div className="h-2 rounded bg-blue-500 transition-all"
-          style={{ width: `${(answeredCount / topic.questions.length) * 100}%` }} />
+      <button type="button" onClick={onBack} className="text-sm text-muted">
+        ← 레슨으로
+      </button>
+      <div className="h-3 w-full rounded-clay-pill bg-surface shadow-clay-press">
+        <div
+          className="h-3 rounded-clay-pill bg-primary transition-all"
+          style={{ width: `${(answeredCount / topic.questions.length) * 100}%` }}
+        />
       </div>
       {topic.questions.map((q) => (
-        <div key={q.id} className="rounded-xl border border-gray-200 p-4">
+        <Card key={q.id} padding="p-4">
           <QuestionCard question={q} value={answers[q.id]} onChange={(v) => setAnswer(q.id, v)} />
-        </div>
+        </Card>
       ))}
-      <button type="button" disabled={!allAnswered} onClick={() => onSubmit(scoreQuiz(topic.questions, answers))}
-        className="w-full rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white disabled:bg-gray-300">
+      <Button
+        variant="primary"
+        className="w-full"
+        disabled={!allAnswered}
+        onClick={() => onSubmit(scoreQuiz(topic.questions, answers))}
+      >
         {allAnswered ? '제출하기' : '모든 문제에 답하세요'}
-      </button>
+      </Button>
     </div>
   );
 }
