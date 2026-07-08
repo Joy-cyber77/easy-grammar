@@ -161,7 +161,7 @@ data/gerund.json        주제 콘텐츠
 
 ## 10. 프로젝트 위치 / 설정
 
-- 루트: `/mnt/c/Users/user/OneDrive/claude/easy-grammar/`
+- 루트: `/home/joyjung/projects/easy-grammar/`
 - 이 문서: `docs/superpowers/specs/2026-07-08-easy-grammar-design.md`
 - 필요 계정: **Supabase 무료 프로젝트 1개**(구현 단계에서 생성, URL·anon key를 `.env`에).
 

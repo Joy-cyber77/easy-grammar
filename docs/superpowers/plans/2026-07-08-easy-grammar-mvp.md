@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- 프로젝트 루트: `/mnt/c/Users/user/OneDrive/claude/easy-grammar/` (모든 경로는 이 루트 기준)
+- 프로젝트 루트: `/home/joyjung/projects/easy-grammar/` (모든 경로는 이 루트 기준)
 - 모듈 시스템: ESM (`package.json`에 `"type": "module"`). 모든 설정/소스는 `export default`/`import` 사용.
 - Supabase 접근 함수는 **client를 인자로 받는다**(`fn(client, ...)`) — 테스트에서 가짜 client 주입 가능.
 - 비밀키: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`는 `.env`에만. `.env`와 `node_modules`는 커밋 금지.
@@ -208,7 +208,7 @@ import '@testing-library/jest-dom';
 
 - [ ] **Step 3: 의존성 설치**
 
-Run: `cd /mnt/c/Users/user/OneDrive/claude/easy-grammar && npm install`
+Run: `cd /home/joyjung/projects/easy-grammar && npm install`
 Expected: `node_modules` 생성, 에러 없이 완료.
 
 - [ ] **Step 4: 스모크 테스트 작성**
