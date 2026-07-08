@@ -15,7 +15,7 @@
     { "id": "q2", "type": "fill", "prompt": "괄호를 알맞은 형태로 바꾸세요: She finished (do) her homework.",
       "answer": ["doing"], "explain": "finish 뒤에는 동명사가 와요." },
     { "id": "q3", "type": "order", "prompt": "단어를 배열해 문장을 완성하세요.",
-      "tokens": ["Reading", "is", "fun"], "answer": ["Reading", "is", "fun"],
+      "tokens": ["fun", "Reading", "is"], "answer": ["Reading", "is", "fun"],
       "explain": "동명사 Reading이 문장의 주어로 쓰였어요." }
   ],
   "passScore": 0.7

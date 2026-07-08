@@ -7,12 +7,16 @@ export default function TeacherDashboard() {
   const [code, setCode] = useState('');
   const [rows, setRows] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const topics = getTopics();
 
   async function load() {
+    setError('');
     setLoading(true);
     try {
       setRows(await getClassProgress(supabase, code));
+    } catch {
+      setError('진도를 불러오지 못했어요. 반 코드와 연결 상태를 확인하세요.');
     } finally {
       setLoading(false);
     }
@@ -36,6 +40,8 @@ export default function TeacherDashboard() {
           {loading ? '불러오는 중…' : '조회'}
         </button>
       </div>
+
+      {error && <p className="mb-4 text-sm text-red-500">{error}</p>}
 
       {rows && Object.keys(byStudent).length === 0 && <p className="text-gray-500">진도 기록이 없어요.</p>}
 

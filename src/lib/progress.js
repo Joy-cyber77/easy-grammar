@@ -1,3 +1,5 @@
+import { isPass } from './grading';
+
 export async function getProgressForStudent(client, studentId) {
   const { data, error } = await client
     .from('progress')
@@ -13,7 +15,7 @@ export async function getProgressForStudent(client, studentId) {
 
 export async function saveProgress(client, studentId, topicId, score, passScore, prev = {}) {
   const bestScore = Math.max(prev.best_score ?? 0, score);
-  const completed = Boolean(prev.completed) || score >= passScore;
+  const completed = Boolean(prev.completed) || isPass(score, passScore);
   const { error } = await client.from('progress').upsert(
     {
       student_id: studentId,
@@ -32,7 +34,7 @@ export async function getClassProgress(client, classCode) {
   const { data, error } = await client
     .from('progress')
     .select('topic_id, completed, best_score, students!inner(name, class_code)')
-    .eq('students.class_code', String(classCode).trim());
+    .eq('students.class_code', String(classCode).trim().toLowerCase());
   if (error) throw error;
   return (data ?? []).map((row) => ({
     name: row.students.name,

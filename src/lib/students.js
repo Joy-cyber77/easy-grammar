@@ -1,5 +1,5 @@
 export async function findOrCreateStudent(client, classCode, name) {
-  const cleanCode = String(classCode).trim();
+  const cleanCode = String(classCode).trim().toLowerCase();
   const cleanName = String(name).trim();
   if (!cleanCode || !cleanName) throw new Error('반 코드와 이름을 모두 입력하세요.');
 
