@@ -10,7 +10,7 @@ export default function MCQ({ question, value, onChange }) {
               key={choice}
               type="button"
               onClick={() => onChange(choice)}
-              className={`rounded-clay-sm px-4 py-3 text-left font-semibold transition ${
+              className={`rounded-clay-sm px-4 py-3 text-left font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 ${
                 selected
                   ? 'bg-primary/10 text-primary shadow-clay-press'
                   : 'bg-surface text-ink shadow-clay-sm hover:-translate-y-0.5'

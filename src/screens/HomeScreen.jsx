@@ -21,7 +21,7 @@ export default function HomeScreen({ topics, onSelectTopic }) {
               type="button"
               disabled={disabled}
               onClick={() => onSelectTopic(t.id)}
-              className={`text-left transition ${disabled ? 'opacity-50' : 'hover:-translate-y-0.5'}`}
+              className={`text-left transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 ${disabled ? 'opacity-50' : 'hover:-translate-y-0.5'}`}
             >
               <Card padding="p-4" className="flex items-center justify-between">
                 <span className="font-semibold text-ink">{t.title}</span>

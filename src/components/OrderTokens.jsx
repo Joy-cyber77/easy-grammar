@@ -15,7 +15,7 @@ export default function OrderTokens({ question, value, onChange }) {
       </div>
       <div className="flex flex-wrap gap-2">
         {pool.map((t) => (
-          <button key={t} type="button" onClick={() => onChange([...chosen, t])}>
+          <button key={t} type="button" onClick={() => onChange([...chosen, t])} className="focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 rounded-clay-pill">
             <Chip tone="muted" className="transition hover:-translate-y-0.5">
               {t}
             </Chip>
