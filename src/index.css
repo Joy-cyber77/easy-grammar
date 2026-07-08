@@ -1,3 +1,62 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg: #e9eaf2;
+  --surface: #f3f4fb;
+  --ink: #2c2c54;
+  --ink-2: #4a4a70;
+  --muted: #8585a3;
+  --primary: #5b8def;
+  --primary-ink: #ffffff;
+  --border-soft: #d8dbec;
+
+  --mint: #7ed9b2;
+  --mint-deep: #4fc596;
+  --sky: #8ecbff;
+  --sky-deep: #5aa8f0;
+  --coral: #ff9e9e;
+  --coral-deep: #ff7f7f;
+  --lemon: #ffd873;
+  --lemon-deep: #f6a83a;
+  --lav: #b6a8f5;
+  --lav-deep: #8a75e6;
+  --pink: #ffb0d8;
+
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Montserrat', system-ui, sans-serif;
+
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 34px;
+  --radius-pill: 9999px;
+
+  --ease-clay: cubic-bezier(0.2, 0, 0, 1);
+
+  --clay: 14px 18px 36px rgba(63, 63, 120, 0.18), -10px -10px 26px rgba(255, 255, 255, 0.9),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.75), inset -6px -8px 14px rgba(63, 63, 120, 0.1);
+  --clay-sm: 8px 10px 20px rgba(63, 63, 120, 0.16), -6px -6px 16px rgba(255, 255, 255, 0.9),
+    inset 3px 3px 7px rgba(255, 255, 255, 0.7), inset -4px -5px 9px rgba(63, 63, 120, 0.1);
+  --clay-press: inset 6px 6px 12px rgba(63, 63, 120, 0.18), inset -6px -6px 12px rgba(255, 255, 255, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink-2 font-body;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+  }
+}
