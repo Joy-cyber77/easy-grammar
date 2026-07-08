@@ -1,0 +1,22 @@
+{
+  "id": "gerund",
+  "title": "동명사 (Gerund)",
+  "lesson": [
+    { "type": "text", "text": "동명사는 동사에 -ing를 붙여 '명사'처럼 쓰는 것이에요. 문장에서 주어·목적어·보어 자리에 올 수 있어요." },
+    { "type": "example", "en": "I enjoy reading books.", "ko": "나는 책 읽기를 즐긴다." },
+    { "type": "example", "en": "Reading is fun.", "ko": "읽는 것은 재미있다." },
+    { "type": "tip", "text": "enjoy, finish, mind, keep 뒤에는 to부정사가 아니라 동명사(-ing)가 와요!" },
+    { "type": "video", "url": "" }
+  ],
+  "questions": [
+    { "id": "q1", "type": "mcq", "prompt": "빈칸에 알맞은 것은? I enjoy ___ soccer.",
+      "choices": ["play", "playing", "to play", "played"], "answer": "playing",
+      "explain": "enjoy 뒤에는 동명사(-ing)가 와요." },
+    { "id": "q2", "type": "fill", "prompt": "괄호를 알맞은 형태로 바꾸세요: She finished (do) her homework.",
+      "answer": ["doing"], "explain": "finish 뒤에는 동명사가 와요." },
+    { "id": "q3", "type": "order", "prompt": "단어를 배열해 문장을 완성하세요.",
+      "tokens": ["Reading", "is", "fun"], "answer": ["Reading", "is", "fun"],
+      "explain": "동명사 Reading이 문장의 주어로 쓰였어요." }
+  ],
+  "passScore": 0.7
+}
