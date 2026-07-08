@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { getClassProgress } from '../lib/progress';
 import { getTopics } from '../lib/content';
+import Button from '../components/ui/Button';
 
 export default function TeacherDashboard() {
   const [code, setCode] = useState('');
@@ -22,7 +23,6 @@ export default function TeacherDashboard() {
     }
   }
 
-  // 학생 이름별로 { [topicId]: {completed, best_score} } 로 묶기
   const byStudent = {};
   for (const r of rows ?? []) {
     byStudent[r.name] = byStudent[r.name] || {};
@@ -33,24 +33,31 @@ export default function TeacherDashboard() {
     <div className="mx-auto max-w-3xl p-6">
       <h1 className="mb-4 text-2xl font-bold">선생님 — 반 진도 확인</h1>
       <div className="mb-4 flex gap-2">
-        <input className="flex-1 rounded-lg border border-gray-300 px-4 py-2" placeholder="반 코드"
-          value={code} onChange={(e) => setCode(e.target.value)} />
-        <button type="button" disabled={loading || !code.trim()} onClick={load}
-          className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white disabled:bg-gray-300">
+        <input
+          className="flex-1 rounded-clay-sm bg-surface px-4 py-2 shadow-clay-sm outline-none focus:ring-4 focus:ring-primary/30"
+          placeholder="반 코드"
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+        />
+        <Button variant="primary" disabled={loading || !code.trim()} onClick={load}>
           {loading ? '불러오는 중…' : '조회'}
-        </button>
+        </Button>
       </div>
 
-      {error && <p className="mb-4 text-sm text-red-500">{error}</p>}
+      {error && <p className="mb-4 text-sm text-coral-deep">{error}</p>}
 
-      {rows && Object.keys(byStudent).length === 0 && <p className="text-gray-500">진도 기록이 없어요.</p>}
+      {rows && Object.keys(byStudent).length === 0 && <p className="text-muted">진도 기록이 없어요.</p>}
 
       {rows && Object.keys(byStudent).length > 0 && (
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="border-b">
               <th className="p-2 text-left">학생</th>
-              {topics.map((t) => <th key={t.id} className="p-2 text-left">{t.title}</th>)}
+              {topics.map((t) => (
+                <th key={t.id} className="p-2 text-left">
+                  {t.title}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
