@@ -39,6 +39,11 @@
   --clay-sm: 8px 10px 20px rgba(63, 63, 120, 0.16), -6px -6px 16px rgba(255, 255, 255, 0.9),
     inset 3px 3px 7px rgba(255, 255, 255, 0.7), inset -4px -5px 9px rgba(63, 63, 120, 0.1);
   --clay-press: inset 6px 6px 12px rgba(63, 63, 120, 0.18), inset -6px -6px 12px rgba(255, 255, 255, 0.85);
+
+  /* 몰딩 부조(emboss) — 아이콘 박스/아바타/체크 등 작은 컬러 요소용 */
+  --emboss: inset 3px 3px 6px rgba(255, 255, 255, 0.6), inset -4px -6px 11px rgba(0, 0, 0, 0.22);
+  --emboss-sm: inset 2px 2px 4px rgba(255, 255, 255, 0.55), inset -3px -3px 6px rgba(0, 0, 0, 0.2);
+  --emboss-inset: inset 3px 3px 6px rgba(0, 0, 0, 0.18), inset -3px -3px 6px rgba(255, 255, 255, 0.85);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -58,5 +63,25 @@
   h2,
   h3 {
     @apply font-display text-ink;
+  }
+}
+
+@layer components {
+  /* 볼록(convex) — 아이콘 박스 / 아바타 / 컬러 배지 */
+  .clay-emboss {
+    box-shadow: var(--emboss);
+  }
+  /* 볼록 (작은 요소용 — 체크, 닷, 작은 칩) */
+  .clay-emboss-sm {
+    box-shadow: var(--emboss-sm);
+  }
+  /* 오목(concave) — 빈 슬롯, 눌린 상태 */
+  .clay-inset {
+    box-shadow: var(--emboss-inset);
+  }
+  /* Blob(말랑 유기체) — 비대칭 border-radius가 찰흙 실루엣 */
+  .blob {
+    border-radius: 46% 54% 55% 45% / 52% 46% 54% 48%;
+    box-shadow: var(--emboss-sm);
   }
 }

@@ -13,7 +13,17 @@ function Block({ block }) {
         </Card>
       );
     case 'tip':
-      return <div className="rounded-clay-md bg-lemon/20 p-3 text-sm shadow-clay-sm">💡 {block.text}</div>;
+      return (
+        <div className="flex items-center gap-3 rounded-clay-md bg-lemon/20 p-3 text-sm shadow-clay-sm">
+          <span
+            aria-hidden="true"
+            className="clay-emboss-sm grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[linear-gradient(145deg,var(--lemon),var(--lemon-deep))]"
+          >
+            💡
+          </span>
+          <span>{block.text}</span>
+        </div>
+      );
     case 'video':
       return block.url ? (
         <a href={block.url} target="_blank" rel="noreferrer" className="font-semibold text-primary underline">

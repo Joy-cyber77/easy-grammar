@@ -8,7 +8,15 @@ export default function ResultScreen({ score, passScore, onRetry, onHome }) {
   return (
     <div className="flex min-h-screen items-center justify-center p-6">
       <Card className="mx-auto flex w-full max-w-md flex-col items-center gap-4 text-center">
-        <div className="text-5xl">{passed ? '🎉' : '💪'}</div>
+        <div
+          className={`clay-emboss grid h-20 w-20 place-items-center rounded-full text-4xl ${
+            passed
+              ? 'bg-[linear-gradient(145deg,var(--mint),var(--mint-deep))]'
+              : 'bg-[linear-gradient(145deg,var(--coral),var(--coral-deep))]'
+          }`}
+        >
+          {passed ? '🎉' : '💪'}
+        </div>
         <h1 className={`text-2xl font-bold ${passed ? 'text-mint-deep' : 'text-coral-deep'}`}>
           {passed ? '통과했어요!' : '조금만 더!'}
         </h1>

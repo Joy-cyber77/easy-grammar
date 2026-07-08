@@ -26,6 +26,10 @@ export default function IdentifyScreen({ onIdentified }) {
   return (
     <div className="flex min-h-screen items-center justify-center p-6">
       <Card className="mx-auto flex w-full max-w-md flex-col gap-4">
+        <span
+          aria-hidden="true"
+          className="blob h-11 w-11 bg-[linear-gradient(145deg,var(--sky),var(--sky-deep))]"
+        />
         <h1 className="text-2xl font-bold">세상에서 가장 쉬운 영문법</h1>
         <p className="text-muted">반 코드와 이름을 입력하고 시작하세요.</p>
         <input

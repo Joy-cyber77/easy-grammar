@@ -54,7 +54,8 @@ export default function App() {
   const currentTopic = currentTopicId ? getTopic(currentTopicId) : null;
 
   if (view === 'identify') return <IdentifyScreen onIdentified={handleIdentified} />;
-  if (view === 'home') return <HomeScreen topics={topics} onSelectTopic={handleSelectTopic} />;
+  if (view === 'home')
+    return <HomeScreen topics={topics} onSelectTopic={handleSelectTopic} studentName={student?.name} />;
   if (view === 'lesson')
     return <LessonScreen topic={currentTopic} onStartQuiz={() => setView('quiz')} onBack={() => setView('home')} />;
   if (view === 'quiz')
