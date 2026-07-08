@@ -1,24 +1,29 @@
+import Chip from './ui/Chip';
+
 export default function OrderTokens({ question, value, onChange }) {
   const chosen = value ?? [];
   const pool = question.tokens.filter((t) => !chosen.includes(t));
   return (
     <div className="space-y-3">
-      <p className="text-lg font-medium">{question.prompt}</p>
-      <div className="flex min-h-[3rem] flex-wrap gap-2 rounded-lg border border-dashed border-gray-300 p-2">
+      <p className="text-lg font-medium text-ink">{question.prompt}</p>
+      <div className="flex min-h-[3rem] flex-wrap gap-2 rounded-clay-sm bg-bg p-3 shadow-clay-press">
         {chosen.map((t) => (
-          <span key={t} className="rounded bg-blue-100 px-3 py-1">{t}</span>
+          <Chip key={t} tone="sky">
+            {t}
+          </Chip>
         ))}
       </div>
       <div className="flex flex-wrap gap-2">
         {pool.map((t) => (
-          <button key={t} type="button" onClick={() => onChange([...chosen, t])}
-            className="rounded border border-gray-300 px-3 py-1 hover:bg-gray-50">
-            {t}
+          <button key={t} type="button" onClick={() => onChange([...chosen, t])}>
+            <Chip tone="muted" className="transition hover:-translate-y-0.5">
+              {t}
+            </Chip>
           </button>
         ))}
       </div>
       {chosen.length > 0 && (
-        <button type="button" onClick={() => onChange([])} className="text-sm text-gray-500 underline">
+        <button type="button" onClick={() => onChange([])} className="text-sm text-muted underline">
           다시 배열
         </button>
       )}
